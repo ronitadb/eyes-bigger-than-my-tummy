@@ -668,6 +668,84 @@
 }
 .a-pop-wait{color:#8A9490}
 
+/* ── שיר וקול הילד (״בואי, אמא״, 2026-12-03) ───────────────────────────────
+   From Ronit's Claude Design canvas: two lines of the song in David Libre,
+   then the child's voice line by line in a cream card between two thin
+   rules, then the questions to the adult. */
+.a-lyric-block{margin:0 0 30px}
+.a-lyric-lines{position:relative}
+.a-lyric{
+  font-family:'David Libre','Frank Ruhl Libre',serif; font-weight:400;
+  font-size:20px; line-height:1.85; color:var(--head); margin:0 !important;
+}
+.a-lyric-credit{
+  font-family:'Assistant',sans-serif; font-weight:400; font-size:13px;
+  line-height:1.6; color:var(--muted); margin:6px 0 0 !important;
+}
+/* in the margin, beside the lines, where the screen has one */
+@media screen and (min-width:1100px){
+  .a-lyric-credit{position:absolute; top:.45em; left:calc(100% + 40px); width:180px; margin:0 !important}
+}
+.a-child{display:flex; justify-content:center; align-items:stretch;
+  gap:clamp(12px,2.4vw,18px); margin:0 0 32px}
+.a-child::before,.a-child::after{content:""; flex:none; width:1px; background:rgba(47,82,72,.3)}
+.a-child-card{
+  position:relative; overflow:hidden; box-sizing:border-box;
+  background:var(--panel); border-radius:3px;
+  padding:clamp(22px,4vw,30px) clamp(24px,4vw,36px);
+  width:calc(396px + 2 * clamp(24px,4vw,36px)); max-width:100%; min-width:0;
+  flex:0 1 auto; display:flex; flex-direction:column; gap:2px;
+}
+.a-child-card p{
+  position:relative; z-index:1; margin:0 !important;
+  font-family:'Assistant',sans-serif; font-weight:300;
+  font-size:clamp(18px,2.2vw,21px); line-height:1.6; color:var(--head);
+}
+/* every line is the child's own: where a phone wraps one, the wrapped part
+   hangs in, so it cannot be read as a new line */
+.a-child-card p{padding-inline-start:1em; text-indent:-1em}
+@media (max-width:560px){
+  .a-child{gap:10px}
+  .a-child-card{padding:22px 18px}
+}
+.a-child-band{position:absolute; background:rgba(61,116,104,.13); pointer-events:none}
+.a-child-band-h{left:-50%; width:200%; height:52px; margin-top:-26px}
+.a-child-band-v{top:0; bottom:0; width:40px}
+/* a small source inside a sentence */
+.a-incite{font-family:'Assistant',sans-serif; font-weight:400; font-size:14px;
+  color:var(--muted); white-space:nowrap}
+@media (max-width:560px){ .a-incite{white-space:normal} }
+/* sentences to stop on, on the line of a passage */
+.a-keyline-marked{border-inline-start:2px solid rgba(47,82,72,.28);
+  padding-inline-start:clamp(16px,2.4vw,22px); margin:1.8em 0;
+  display:flex; flex-direction:column; gap:14px}
+.a-article .a-marked{background:rgba(61,116,104,.08); border-radius:3px;
+  padding:18px clamp(18px,3vw,24px); margin:0}
+/* the whole verse on a warm ground, running on into its answer */
+.a-stanza{
+  --st-bleed:clamp(14px,3vw,30px);
+  background:#F5F0E5; border-radius:4px;
+  margin:46px calc(-1 * var(--st-bleed)) 34px;
+  padding:0 var(--st-bleed) calc(var(--st-bleed) * .6);
+}
+.a-stanza-head{
+  margin:0 calc(-1 * var(--st-bleed)) 30px;
+  padding:clamp(40px,6vw,56px) var(--st-bleed) 0;
+  background:linear-gradient(#EDE4D1,#F5F0E5); border-radius:4px 4px 0 0;
+}
+.a-stanza .a-lyric{font-size:clamp(21px,2.4vw,23px); line-height:2.05; margin:0 0 28px !important}
+.a-stanza-mark{display:flex; align-items:center; gap:10px; width:min(150px,40%)}
+.a-stanza-mark i{flex:1 1 auto; height:1px; background:var(--gold); opacity:.45}
+.a-stanza-mark b{width:5px; height:5px; background:var(--gold); transform:rotate(45deg); flex:none}
+.a-band-list + .a-band-close{margin-top:2.2em !important; color:var(--head)}
+@media print{
+  .a-child,.a-lyric-block,.a-keyline-marked{break-inside:avoid}
+  .a-child-card,.a-child-band,.a-marked,.a-stanza,.a-stanza-head{
+    -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  .a-lyric-credit{position:static !important; width:auto !important; margin:6px 0 0 !important}
+  .a-lyric{font-size:13pt}
+}
+
 /* ── print: ⌘P → Save as PDF is how Ronit produces the article's PDF ─────── */
 @media print{
   @page{size:A4; margin:18mm 16mm}
