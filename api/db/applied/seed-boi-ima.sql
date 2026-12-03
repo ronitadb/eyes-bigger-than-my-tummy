@@ -233,3 +233,4 @@ SELECT 'boi-ima', 'בואי, אמא', 'איך מבקשים עזרה?', $z03$[
 ]$z03$::jsonb,
        'draft', 51, false, false, false
 WHERE NOT EXISTS (SELECT 1 FROM articles WHERE slug = 'boi-ima');
+-- Run on production 2026-12-03 (tested on a branch first): INSERT 0 1, id 20, draft.
