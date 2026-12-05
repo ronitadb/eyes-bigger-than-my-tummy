@@ -6,3 +6,4 @@
 
 UPDATE articles SET listed = true
 WHERE slug IN ('hakol-beseder', 'boi-ima') AND listed = false;
+-- Run on production 2026-12-06 (tested on a branch first): UPDATE 2.
