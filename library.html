@@ -115,8 +115,15 @@
     // The series is the numbered articles; anything else (the זמן קיבוץ piece,
     // hosted here or elsewhere) stands outside it.
     function inSeries(a){return /^article-\d+$/.test(a.slug||'') && !a.external_url}
+    // The short texts Ronit writes before a zoom meeting (״הכול בסדר?״,
+    // ״בואי, אמא״) are not of the series either, but they are read with it:
+    // they stand in their own group right after the last published article,
+    // before the planned ones (Ronit, 2026-12-06). They are the pages with
+    // sort_order 50–99; anything else outside the series goes to the end.
+    function isMeeting(a){return !inSeries(a) && a.sort_order>=50 && a.sort_order<100}
     var series=d.articles.filter(inSeries);
-    var outside=d.articles.filter(function(a){return !inSeries(a)});
+    var meetings=d.articles.filter(isMeeting);
+    var outside=d.articles.filter(function(a){return !inSeries(a) && !isMeeting(a)});
     // "בקרוב" marks only the next article to come. On thirteen at once it would
     // promise a timetable and age badly (library-decisions §5).
     var next=null;
@@ -154,7 +161,10 @@
         ? '<a href="'+esc(ext)+'" target="_blank" rel="noopener" style="'+box+'">'+inner+'</a>'
         : '<a href="/library/'+esc(a.slug)+'" style="'+box+'">'+inner+'</a>';
     }
-    var html=series.map(card).join('')+
+    var groupHead=function(t){return '<div style="font-size:13px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); font-weight:600; margin:30px 0 12px;">'+t+'</div>'};
+    var meetingsHtml=meetings.length?groupHead('לקראת מפגשי הזום')+meetings.map(card).join('')+'<div style="height:20px"></div>':'';
+    var html=series.slice(0,lastLive+1).map(card).join('')+meetingsHtml+
+      series.slice(lastLive+1).map(card).join('')+
       (outside.length
         ? '<div style="font-size:13px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); font-weight:600; margin:30px 0 12px;">פורסם על הסדרה</div>'+
           outside.map(card).join('')
