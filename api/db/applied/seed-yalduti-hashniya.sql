@@ -345,3 +345,4 @@ SELECT 'yalduti-hashniya', 'זו ילדותי השנייה', NULL, $z04$[
 ]$z04$::jsonb,
        'draft', 52, true, false, false
 WHERE NOT EXISTS (SELECT 1 FROM articles WHERE slug = 'yalduti-hashniya');
+-- Run on production 2026-12-16 (tested on a branch first): INSERT 0 1, id 21, draft.
