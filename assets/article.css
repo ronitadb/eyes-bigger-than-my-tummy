@@ -599,6 +599,13 @@
 .a-refs em{color:inherit}
 
 /* ── קישור למאמר אחר — the popover gives its title ──────────────────────── */
+.a-article .a-gloss{
+  text-decoration:underline dotted; text-decoration-color:var(--gold);
+  text-decoration-thickness:2px; text-underline-offset:4px; cursor:help;
+}
+.a-article .a-gloss:focus{outline:none}
+.a-gloss-print{display:none}
+@media print{ .a-gloss-print{display:inline} .a-article .a-gloss{text-decoration:none} }
 .a-article a.a-xref{
   text-decoration:underline dotted; text-decoration-color:var(--gold);
   text-decoration-thickness:2px; text-underline-offset:4px;
@@ -1194,3 +1201,115 @@ html:has(.a-doors.is-live),body:has(.a-doors.is-live){overflow-x:clip}
   .a-door{break-inside:avoid}
   .a-door-frame{-webkit-print-color-adjust:exact; print-color-adjust:exact}
 }
+
+/* ── עמודת האיורים — the illustrations column (״זו ילדותי השנייה״, 2026-12-16)
+   assets/article-rail.js sets .has-rail on <html> where there is room on the
+   left of the text: the pictures leave the text for a column there, each
+   joining it as the reading reaches its place. Elsewhere (a phone, print, no
+   script) each stands in the text, and the five come again together at the
+   end (.a-tiles). */
+.a-figure-rail img{cursor:zoom-in}
+.a-tiles{
+  display:flex; flex-direction:column; align-items:center; gap:10px;
+  margin:44px auto 8px; max-width:420px;
+}
+.a-tiles img{display:block; width:100%; height:auto; border-radius:3px; cursor:zoom-in}
+.a-rail{display:none}
+.has-rail .a-article{position:relative}
+.has-rail .a-rail{display:block; position:absolute; top:0; bottom:0}
+.has-rail .a-rail-in{
+  position:sticky; top:28px; display:flex; flex-direction:column;
+  align-items:flex-start; gap:14px;
+}
+.a-rail-tile{
+  display:none; padding:0; margin:0; border:0; background:none; cursor:zoom-in;
+  opacity:0; transform:translateY(10px);
+  transition:opacity .7s ease, transform .7s ease, width .5s ease, height .5s ease;
+}
+.a-rail-tile.is-on{display:block; animation:a-rail-in .8s ease forwards}
+@keyframes a-rail-in{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+.a-rail-tile img{display:block; width:100%; height:100%; border-radius:3px}
+.has-rail .a-figure-rail{height:0; margin:0; overflow:hidden; visibility:hidden}
+.has-rail .a-tiles{display:none}
+.a-zoom{
+  position:fixed; inset:0; z-index:80; display:flex; align-items:center; justify-content:center;
+  background:rgba(250,248,244,.97); cursor:zoom-out; opacity:0; transition:opacity .2s ease;
+}
+.a-zoom.is-open{opacity:1}
+.a-zoom[hidden]{display:none}
+.a-zoom img{max-width:94vw; max-height:94vh; width:auto; height:auto; border-radius:3px;
+  box-shadow:0 16px 48px rgba(20,34,31,.14)}
+@media print{
+  .a-rail, .a-tiles, .a-zoom{display:none !important}
+  .has-rail .a-figure-rail{height:auto; margin:32px 0; overflow:visible; visibility:visible}
+}
+
+/* ── בית שיר בכרטיס — the verse on a soft cream card, a green line along it ── */
+.a-lyric-card{
+  /* cream from the green line, fading out toward the left edge */
+  background:linear-gradient(to left, #F7F2E8 0%, #F7F2E8 35%, rgba(247,242,232,0) 100%);
+  border-radius:3px;
+  border-inline-start:3px solid var(--head);
+  padding:22px clamp(20px,3.4vw,30px);
+  /* steps out past the text on the right (RTL start), by the same bleed as
+     the wide card; the left edge stays on the column (Ronit, 2026-12-16) */
+  margin-inline-start:calc(-1 * clamp(14px,4vw,48px));
+}
+.a-article .a-lyric-card .a-lyric{
+  font-family:'Assistant',sans-serif; font-weight:400;
+  font-size:clamp(19px,2.2vw,21px); line-height:1.6; color:var(--head); margin:0;
+}
+/* the credit sits under the lines, inside the card, on every screen (Ronit, 2026-12-16) */
+.a-lyric-card .a-lyric-credit{position:static !important; width:auto !important; margin:10px 0 0 !important}
+@media print{ .a-lyric-card{-webkit-print-color-adjust:exact; print-color-adjust:exact} }
+
+/* ── שורות בכרטיס רחב — lines set apart, on a card the width of the page ──
+   Kin to the verse card (cream, Assistant, green), but told apart from it:
+   wider than the column, set to the right, and lined above and below, not along. */
+.a-keyline-wide{
+  --wd-bleed:clamp(14px,4vw,48px);
+  background:#F1EBDE; border-top:2px solid var(--head); border-bottom:2px solid var(--head);
+  margin:2.2em calc(-1 * var(--wd-bleed)); padding:28px clamp(22px,5vw,56px);
+  text-align:start;
+}
+.a-article .a-keyline-wide p{
+  margin:0; font-family:'Assistant',sans-serif; font-weight:400;
+  font-size:clamp(20px,2.5vw,24px); line-height:1.7; color:var(--head); text-wrap:pretty;
+}
+@media print{ .a-keyline-wide{break-inside:avoid; -webkit-print-color-adjust:exact; print-color-adjust:exact} }
+
+/* ── a line on a see-through green band, the text showing through ─────── */
+.a-keyline-tint{
+  --tn-bleed:clamp(14px,4vw,48px);
+  background:rgba(61,116,104,.14);
+  margin:2em calc(-1 * var(--tn-bleed)); padding:26px clamp(22px,5vw,56px);
+  text-align:center;
+}
+.a-article .a-keyline-tint p{
+  margin:0; font-family:'Assistant',sans-serif; font-weight:400;
+  font-size:clamp(20px,2.5vw,24px); line-height:1.6; color:var(--head); text-wrap:balance;
+}
+@media print{ .a-keyline-tint{break-inside:avoid; -webkit-print-color-adjust:exact; print-color-adjust:exact} }
+
+/* ── a sentence lifted inside its paragraph (==…==) ───────────────────── */
+.a-article .a-lift{font-family:'Assistant',sans-serif; font-weight:600;
+  font-size:1.07em; color:var(--head)}
+
+/* ── sentences broken into lines like a poem, inside the text ─────────── */
+.a-article .a-keyline-lines{
+  font-family:'Assistant',sans-serif; font-weight:400;
+  font-size:clamp(19px,2.2vw,21px); line-height:1.85; color:var(--head);
+  margin:.4em 0 1.3em; padding-inline-start:clamp(22px,5vw,48px);
+}
+.a-article .a-keyline-wide p + p{margin-top:.45em}
+
+/* ── a refrain: the same line twice, set alike, in a deep gold ────────── */
+.a-article .a-keyline-refrain{
+  font-family:'Assistant',sans-serif; font-weight:400;
+  font-size:clamp(20px,2.4vw,23px); line-height:1.55; letter-spacing:.01em;
+  color:#9A6410; margin:.2em 0 1.1em;
+}
+
+/* an inset set wider: two thirds of the column, centred; full width on a phone */
+.a-figure-inset.a-figure-inset-wide{max-width:66.667%}
+@media (max-width:560px){ .a-figure-inset.a-figure-inset-wide{max-width:100%} }

@@ -235,6 +235,10 @@ function articlePage(a, related, echoes, texts) {
   if (Array.isArray(a.blocks) && a.blocks.some(function (b) { return b && b.type === 'doors'; })) {
     body += '<script src="/assets/article-doors.js" defer></script>\n';
   }
+  // עמודת האיורים: only where a page has pictures laid out for it.
+  if (Array.isArray(a.blocks) && a.blocks.some(function (b) { return b && b.type === 'image' && b.layout === 'rail'; })) {
+    body += '<script src="/assets/article-rail.js" defer></script>\n';
+  }
 
   // The landing comes straight after the last domino: the reader feels it land,
   // then the apparatus arrives as a distinctly separate zone, before the

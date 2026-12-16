@@ -249,6 +249,11 @@
     });
   }
 
+  // {{מילה|הערה}}: the note of a marked word, in the same balloon.
+  function glossHtml(el) {
+    return '<div>' + esc(el.getAttribute('data-gloss')) + '</div>';
+  }
+
   function flash(ref, on) {
     var art = ref.closest('.a-article');
     var note = art && art.querySelector('.a-sn[data-sn="' + ref.getAttribute('data-sn') + '"]');
@@ -287,6 +292,13 @@
       else show(ref, noteHtml(ref));
       return;
     }
+    var gl = t.closest && t.closest('.a-article .a-gloss');
+    if (gl) {
+      clearTimeout(showTimer);
+      if (popFor === gl && !pop.hidden && lastPointer !== 'mouse') hide();
+      else show(gl, glossHtml(gl));
+      return;
+    }
     var link = t.closest && t.closest('.a-article a.a-xref');
     if (link) {
       // A touch has no hover: the first tap shows where the link goes.
@@ -306,6 +318,12 @@
       showTimer = setTimeout(function () { show(ref, noteHtml(ref)); }, 120);
       return;
     }
+    var gl = t.closest && t.closest('.a-article .a-gloss');
+    if (gl) {
+      clearTimeout(showTimer);
+      showTimer = setTimeout(function () { if (popFor !== gl) show(gl, glossHtml(gl)); else clearTimeout(hideTimer); }, 120);
+      return;
+    }
     var link = t.closest && t.closest('.a-article a.a-xref');
     if (link) {
       clearTimeout(showTimer);
@@ -317,7 +335,7 @@
     var t = e.target;
     var ref = t.closest && t.closest('.a-article .sn-ref a');
     if (ref && inMargin(ref)) { flash(ref, false); return; }
-    if (ref || (t.closest && t.closest('.a-article a.a-xref'))) {
+    if (ref || (t.closest && t.closest('.a-article a.a-xref, .a-article .a-gloss'))) {
       clearTimeout(showTimer);
       if (popFor) laterHide();
     }
@@ -326,6 +344,7 @@
   document.addEventListener('focusin', function (e) {
     var t = e.target;
     if (t.matches && t.matches('.a-article a.a-xref')) showXref(t);
+    else if (t.matches && t.matches('.a-article .a-gloss')) show(t, glossHtml(t));
     else if (t.matches && t.matches('.a-article .sn-ref a')) {
       if (inMargin(t)) flash(t, true); else show(t, noteHtml(t));
     }
